@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard • SecuraFAITH-AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap">
+  <style>
+    ::-webkit-scrollbar { display: none; }
+    * { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50">
+  <header class="w-full bg-white shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <h1 class="text-xl sm:text-2xl font-bold text-slate-800">SecuraFAITH-AI</h1>
+      <div class="text-slate-600 text-sm sm:text-base">
+        <span id="userLabel" class="font-semibold text-slate-700">User:</span> <span id="userName">Guest</span>
+        <span class="mx-2">•</span>
+        <span id="churchLabel" class="font-semibold text-slate-700">Church:</span> <span id="churchName">Your Church</span>
+      </div>
+      <a href="login.html" class="text-sm text-blue-600 hover:underline">Back to Login</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <a class="block p-5 rounded-xl bg-white shadow hover:shadow-md transition" href="#">
+        <h3 class="font-semibold text-slate-800 mb-1">Member Care</h3>
+        <p class="text-sm text-slate-600">Manage profiles, reports, and giving statements.</p>
+      </a>
+      <a class="block p-5 rounded-xl bg-white shadow hover:shadow-md transition" href="#">
+        <h3 class="font-semibold text-slate-800 mb-1">Accounting</h3>
+        <p class="text-sm text-slate-600">General ledger, accounts, tariffs, and more.</p>
+      </a>
+      <a class="block p-5 rounded-xl bg-white shadow hover:shadow-md transition" href="#">
+        <h3 class="font-semibold text-slate-800 mb-1">Analytics</h3>
+        <p class="text-sm text-slate-600">KPIs and dashboards at a glance.</p>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    // Populate header placeholders from localStorage
+    const name = localStorage.getItem('sf_user_name') || 'Guest';
+    const church = localStorage.getItem('sf_church_name') || 'Your Church';
+    document.getElementById('userName').textContent = name;
+    document.getElementById('churchName').textContent = church;
+  </script>
+</body>
+</html>
